@@ -1,4 +1,4 @@
-const CACHE_NAME = "astrolinke-v4";
+const CACHE_NAME = "astrolinke-v5";
 const ROOT = new URL("./", self.location.href);
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 
@@ -13,6 +13,7 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== ROOT.origin || !url.pathname.startsWith(ROOT.pathname)) return;
   if (request.mode === "navigate") {
+    if (url.pathname !== ROOT.pathname && url.pathname !== new URL("index.html", ROOT).pathname) return;
     event.respondWith(fetch(request).then(response => {
       if (response.ok && (url.pathname === ROOT.pathname || url.pathname === new URL("index.html", ROOT).pathname)) {
         const copy = response.clone();

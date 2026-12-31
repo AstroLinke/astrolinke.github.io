@@ -39,3 +39,7 @@ Alternatively clone this organization repository directly. Do not force-push the
 Check the homepage, mobile menu, project sections, relative icon paths and the custom 404 page. Confirm GitHub Pages deployment and HTTPS separately.
 
 Keep credentials and private experiment data out of the public site. See https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site.
+
+## Research blog and Google Search Console
+
+Burmese-first static HTML articles: https://astrolinke.github.io/blog/. Original diagrams are under `blog/images/`; technical documentation is maintained in https://github.com/AstroLinke/OneLife. The sitemap lists the home page, blog index and all three articles. Each article has its own canonical URL, metadata and BlogPosting structured data. Keep the existing Google verification meta tag in the homepage head. In Search Console use the URL-prefix property `https://astrolinke.github.io/`, HTML tag verification, and submit `sitemap.xml`. Verification and indexing must be confirmed separately in Search Console. See https://support.google.com/webmasters/answer/9008080 and https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap.
