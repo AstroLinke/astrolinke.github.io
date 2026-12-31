@@ -51,3 +51,7 @@ English home: / ; Burmese home: /my/. English blog: /en/blog/ ; Burmese blog: /b
 ## Shared visual design
 
 All ten language pages and the 404 page use `/site.css` and `/site.js`, with one original space background, identical responsive navigation, consistent cards, typography and footer, and accessible staggered scroll reveals. No Tailwind CDN is needed. The original Unsplash background requires a network connection; a solid dark fallback is provided. Keep metadata and article URLs intact when adding pages.
+
+### Cache-safe visual releases
+
+All pages load the same versioned local assets (`site-v8.css`, `site-v8.js`). The service worker uses network-first for known assets and navigation, with exact-URL offline fallback. On future visual releases, update the asset filenames and service-worker cache version together. The original space photograph is shared across all pages; it remains externally hosted.

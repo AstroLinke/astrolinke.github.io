@@ -1,2 +1,2 @@
-/* Compatibility stylesheet. All pages use the shared design system. */
-@import url("/site.css?v=7");
+/* Compatibility stylesheet */
+@import url("/site-v8.css");

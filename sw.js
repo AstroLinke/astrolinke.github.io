@@ -1,28 +1,26 @@
-const CACHE_NAME = "astrolinke-v7";
-const ROOT = new URL("./", self.location.href);
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./site.css?v=7", "./site.js?v=7", "./language.js"];
-
+const CACHE_NAME = "astrolinke-v8";
+const PRECACHE = ["/","/my/","/en/blog/","/blog/","/en/blog/why-i-started-onelife/","/blog/why-i-started-onelife/","/en/blog/simple-rules-digital-life/","/blog/simple-rules-digital-life/","/en/blog/building-a-digital-universe/","/blog/building-a-digital-universe/","/site-v8.css","/site-v8.js","/language.js","/manifest.webmanifest","/icons/icon-192.png","/icons/icon-512.png","/icons/apple-touch-icon.png","/blog/images/ocean.svg","/blog/images/timeline.svg","/blog/images/site.svg","/blog/images/copy.svg","/blog/images/mutation.svg","/blog/images/modes.svg"];
+const KNOWN = new Set(PRECACHE.map(p=>new URL(p,self.location.origin).href));
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(PRECACHE.map(p=>new Request(p,{cache:"reload"})))).then(()=>self.skipWaiting()));
 });
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith("astrolinke-") && key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("astrolinke-")&&k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
 });
 self.addEventListener("fetch", event => {
-  const request = event.request;
-  const url = new URL(request.url);
-  if (request.method !== "GET" || url.origin !== ROOT.origin || !url.pathname.startsWith(ROOT.pathname)) return;
-  if (request.mode === "navigate") {
-    if (url.pathname !== ROOT.pathname && url.pathname !== new URL("index.html", ROOT).pathname) return;
-    event.respondWith(fetch(request).then(response => {
-      if (response.ok && (url.pathname === ROOT.pathname || url.pathname === new URL("index.html", ROOT).pathname)) {
-        const copy = response.clone();
-        event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put(new URL("index.html", ROOT), copy)));
-      }
+  const request=event.request, url=new URL(request.url);
+  if(request.method!=="GET"||url.origin!==self.location.origin)return;
+  if(request.mode!=="navigate"&&!KNOWN.has(url.href))return;
+  // Online always checks the current deployed revision. Offline only returns
+  // the requested page or asset, never the homepage for a different URL.
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE_NAME);
+    try {
+      const response=await fetch(request,{cache:"no-cache"});
+      if(response.ok&&KNOWN.has(url.href))await cache.put(request,response.clone());
       return response;
-    }).catch(async () => (await caches.match(new URL("index.html", ROOT))) || Response.error()));
-    return;
-  }
-  if (!ASSETS.some(asset => new URL(asset, ROOT).href === url.href)) return;
-  event.respondWith(caches.match(request).then(cached => cached || fetch(request)));
+    } catch {
+      return (await cache.match(request))||Response.error();
+    }
+  })());
 });

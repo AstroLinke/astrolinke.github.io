@@ -11,3 +11,14 @@
 @media(max-width:800px){.hero{grid-template-columns:1fr;padding:42px 0 30px}.hero-media{aspect-ratio:16/10}.card-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section{padding:34px 0}.page-intro{padding:40px 0 24px}.contact-panel,.footer-row{align-items:flex-start;flex-direction:column}.article{padding:32px 0 50px}}
 @media(max-width:540px){.container{width:calc(100% - 32px)}.header-inner{gap:8px;min-height:64px}.site-brand{font-size:1rem;gap:7px}.site-brand img{width:32px;height:32px}.header-actions{gap:6px}.language-switch a{font-size:.74rem;padding:4px 6px}.menu-toggle{width:34px;height:34px}.site-nav{flex-direction:column;align-items:stretch;gap:0}.site-nav a{padding:10px 4px}.card-grid.three,.card-grid.two{grid-template-columns:1fr}.hero-overlay{padding:48px 16px 16px}.hero-overlay p:last-child{font-size:1rem}.card-copy{padding:18px}.article{font-size:1rem}.article td,.article th{padding:8px}.article table{font-size:.76rem}.article pre{padding:12px}.footer-links{gap:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.motion-ready [data-reveal]{opacity:1;transform:none;filter:none}.card:hover,.btn:hover{transform:none}}
+/* Align page shells and make the original shared photo visible without compromising contrast. */
+body::before{background-image:linear-gradient(135deg,rgba(4,11,24,.72),rgba(4,11,24,.86)),url("https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=2200&q=80");background-position:center;background-size:cover}
+.site-header{background:rgba(7,17,31,.90)}
+.page-intro{padding:0;margin-bottom:24px;max-width:850px}
+.blog-page{padding:66px 0 56px}
+.blog-page .page-intro h1{font-size:clamp(2rem,4.5vw,3.5rem)}
+.blog-page .page-intro .sub{max-width:760px}
+.story-card .card-media{aspect-ratio:20/9}
+.article{background:rgba(7,17,31,.35);border-radius:var(--radius)}
+@media(max-width:800px){.blog-page{padding:42px 0 30px}.page-intro{padding:0}}
+@media(max-width:540px){.header-inner{min-height:64px}.site-brand{flex-shrink:1}.header-actions{flex-shrink:0}.article{background:transparent}}
