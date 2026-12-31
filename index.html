@@ -8,6 +8,12 @@
   <meta property="og:title" content="AstroLinke — Scientific Computing by NerdHook" />
   <meta property="og:description" content="Define the laws. Observe the universe. Explore scientific simulation and artificial life." />
   <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://astrolinke.github.io/" />
+  <meta property="og:url" content="https://astrolinke.github.io/" />
+  <meta property="og:site_name" content="AstroLinke" />
+  <meta property="og:image" content="https://astrolinke.github.io/icons/icon-512.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="author" content="NerdHook (Mizui)" />
   <meta name="theme-color" content="#020617" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./icons/icon-192.png" />
@@ -88,7 +94,12 @@
       transition-delay: 0.45s;
     }
 
+    .card-glow { box-shadow: 0 12px 32px rgba(0,0,0,.2); }
     section[id] { scroll-margin-top: 6rem; }
+    .skip-link { position:absolute; top:0; left:1rem; z-index:100; padding:.75rem 1rem; background:#e0e7ff; color:#0f172a; transform:translateY(-120%); }
+    .skip-link:focus { transform:translateY(0); }
+    details summary { cursor:pointer; }
+    .project-status { display:inline-block; border:1px solid #475569; border-radius:999px; padding:.25rem .75rem; font-size:.75rem; color:#cbd5e1; }
     a:focus-visible, button:focus-visible { outline: 2px solid #93c5fd; outline-offset: 4px; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -100,6 +111,7 @@
   </style>
 </head>
 <body class="text-gray-100 min-h-screen antialiased relative overflow-x-hidden">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_20%_20%,rgba(59,130,246,0.12),transparent_38%),radial-gradient(circle_at_80%_30%,rgba(147,51,234,0.1),transparent_36%)]"></div>
 
   <header id="siteHeader" class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-gray-950/70 border-b border-blue-900/30">
@@ -113,31 +125,31 @@
         />
         <span>AstroLinke</span>
       </a>
-      <div class="hidden sm:flex items-center gap-6 text-sm text-gray-300">
+      <div class="hidden md:flex items-center gap-5 text-sm text-gray-300">
         <a href="#home" class="hover:text-white transition-colors duration-200 rise">Home</a>
         <a href="#vision" class="hover:text-white transition-colors duration-200 rise rise-delay-1">Vision</a>
-        <a href="#gallery" class="hover:text-white transition-colors duration-200 rise rise-delay-2">Gallery</a>
+        <a href="#research" class="hover:text-white transition-colors duration-200 rise rise-delay-2">Research</a>
         <a href="#projects" class="hover:text-white transition-colors duration-200 rise rise-delay-3">Projects</a>
         <a href="mailto:linhtetln67@gmail.com" class="px-4 py-2 rounded-md border border-blue-500/50 bg-blue-500/10 hover:bg-blue-500/20 hover:border-blue-400 hover:-translate-y-0.5 transition-all duration-200 space-glow rise">Contact</a>
       </div>
-      <button id="menuButton" type="button" class="sm:hidden inline-flex items-center justify-center h-10 w-10 rounded-md border border-blue-500/50 bg-blue-500/10 text-blue-200 hover:bg-blue-500/20 transition-colors duration-200" aria-label="Toggle menu" aria-controls="mobileMenu" aria-expanded="false">
+      <button id="menuButton" type="button" class="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-md border border-blue-500/50 bg-blue-500/10 text-blue-200 hover:bg-blue-500/20 transition-colors duration-200" aria-label="Toggle menu" aria-controls="mobileMenu" aria-expanded="false">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
         </svg>
       </button>
     </nav>
-    <div id="mobileMenu" class="sm:hidden hidden border-t border-blue-900/30 bg-gray-950/95">
+    <div id="mobileMenu" class="md:hidden hidden border-t border-blue-900/30 bg-gray-950/95">
       <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-3 text-sm text-gray-300">
         <a href="#home" class="mobile-link hover:text-white transition-colors duration-200">Home</a>
         <a href="#vision" class="mobile-link hover:text-white transition-colors duration-200">Vision</a>
-        <a href="#gallery" class="mobile-link hover:text-white transition-colors duration-200">Gallery</a>
+        <a href="#research" class="mobile-link hover:text-white transition-colors duration-200">Research</a>
         <a href="#projects" class="mobile-link hover:text-white transition-colors duration-200">Projects</a>
         <a href="mailto:linhtetln67@gmail.com" class="mobile-link inline-flex w-fit px-3 py-2 text-xs rounded-md border border-blue-500/50 bg-blue-500/10 hover:bg-blue-500/20 transition-colors duration-200">Contact</a>
       </div>
     </div>
   </header>
 
-  <main class="pt-24">
+  <main id="main-content" class="pt-24">
     <section id="home" class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-20 sm:pb-28">
       <div class="grid lg:grid-cols-2 gap-10 items-center">
         <div class="max-w-3xl rise">
@@ -150,7 +162,7 @@
           </p>
           <div class="mt-10 flex flex-wrap gap-4 rise rise-delay-3">
             <a href="https://github.com/AstroLinke" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-md border border-gray-700 bg-gray-900/60 hover:border-blue-400 hover:text-white hover:-translate-y-0.5 transition-all duration-200">
-              View GitHub
+              Explore GitHub
             </a>
             <a href="mailto:linhtetln67@gmail.com" class="px-6 py-3 rounded-md border border-blue-500/50 bg-blue-500/10 hover:bg-blue-500/20 hover:border-blue-400 hover:-translate-y-0.5 transition-all duration-200 space-glow">
               Contact Us
@@ -256,14 +268,20 @@
           <p class="text-xs uppercase tracking-widest text-blue-300 mb-4">Simulation · Dart / Android</p>
           <h3 class="text-2xl font-medium text-white">GravitySimulator</h3>
           <p class="mt-3 text-gray-300 leading-relaxed">An experimental Android simulator for exploring different gravity and atmospheric conditions with atoms and elements. Model accuracy remains to be evaluated.</p>
-          <p class="mt-5 text-sm text-gray-400">Development repository · Private access</p>
+          <p class="mt-5"><span class="project-status">Experimental prototype</span></p>
+          <a href="https://github.com/AstroLinke/GravitySimulator" class="inline-block mt-4 text-sm text-blue-300 hover:underline">Repository (private access)</a>
         </article>
         <article class="glass-blur bg-gray-900/45 border border-purple-900/40 rounded-xl p-7 rise rise-delay-1">
           <p class="text-xs uppercase tracking-widest text-purple-300 mb-4">Artificial life · Python</p>
           <h3 class="text-2xl font-medium text-white">Genesis</h3>
           <p class="mt-3 text-gray-300 leading-relaxed">An experiment investigating whether replication, heritable variation and competition can arise from simple computational rules in a bounded virtual environment.</p>
           <p class="mt-3 text-gray-400 text-sm">Separate seeded evolution from randomly initialized digital abiogenesis experiments. Neither spontaneous life nor intelligence is guaranteed.</p>
-          <p class="mt-5 text-sm text-purple-300">Phase 0 · Research specification; no simulation results yet</p>
+          <p class="mt-5"><span class="project-status">Phase 0 · Research design</span></p>
+          <details class="mt-5 border-t border-slate-700 pt-4 text-sm text-gray-300">
+            <summary class="text-purple-300 font-medium">Research question and methodology</summary>
+            <p class="mt-3">What minimal computational laws permit self-replication and evolution? Planned experiments compare an explicitly designed replicator with randomly initialized instruction tapes in a bounded environment.</p>
+            <p class="mt-3">The initial specification proposes a grid, local energy, virtual instruction execution and reproducible mutation. No running simulation or results have been reported.</p>
+          </details>
         </article>
       </div>
       <a href="https://github.com/AstroLinke" class="inline-flex mt-8 px-5 py-3 rounded-md border border-blue-500/50 hover:bg-blue-500/10 text-blue-200">Visit AstroLinke on GitHub</a>
@@ -274,7 +292,13 @@
         <p class="text-blue-300 text-xs uppercase tracking-widest">Research philosophy</p>
         <h2 class="text-3xl font-semibold text-white mt-3">Define the laws. Let complexity emerge.</h2>
         <p class="mt-4 text-gray-300 leading-relaxed">Question assumptions. Start with the smallest meaningful experiment. Record initial conditions, random seeds, observations and limitations. Prefer reproducible evidence over impressive claims.</p>
-        <p class="mt-5 text-gray-400">AstroLinke is an independent learning and research initiative by NerdHook (Mizui).</p>
+        <div class="grid sm:grid-cols-3 gap-5 mt-8">
+          <div><h3 class="font-medium text-white">01 / Specify</h3><p class="mt-2 text-sm text-gray-400">Document the rules, assumptions and limits before implementation.</p></div>
+          <div><h3 class="font-medium text-white">02 / Experiment</h3><p class="mt-2 text-sm text-gray-400">Test small models against controls and record repeatable observations.</p></div>
+          <div><h3 class="font-medium text-white">03 / Reflect</h3><p class="mt-2 text-sm text-gray-400">Share findings and failures without overstating scientific conclusions.</p></div>
+        </div>
+        <p class="mt-8 text-gray-400">AstroLinke is an independent learning and research initiative by NerdHook (Mizui).</p>
+        <a href="#gallery" class="inline-block mt-4 text-sm text-blue-300 hover:underline">Explore the space gallery</a>
       </div>
     </section>
 
@@ -300,7 +324,7 @@
           class="h-5 w-5 rounded-sm object-cover"
           loading="lazy"
         />
-        AstroLinke · By NerdHook (Mizui)
+        © 2026 AstroLinke · By NerdHook (Mizui)
       </p>
       <p>Email: <a href="mailto:linhtetln67@gmail.com" class="hover:text-white">linhtetln67@gmail.com</a></p>
       <p class="flex items-center gap-2">
@@ -352,6 +376,12 @@
 
     mobileLinks.forEach((link) => {
       link.addEventListener("click", closeMenu);
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !mobileMenu.classList.contains("hidden")) {
+        closeMenu();
+        menuButton.focus();
+      }
     });
 
     if ("serviceWorker" in navigator) {

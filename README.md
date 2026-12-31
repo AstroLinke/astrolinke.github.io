@@ -1,34 +1,41 @@
-# AstroLinke
+# AstroLinke — Official organization website
 
-Independent scientific computing and experimental research by **NerdHook (Mizui)**.
+An independent scientific computing and experimental research initiative by **NerdHook (Mizui)**.
 
-- GravitySimulator: experimental Android gravity and atmosphere simulation.
-- Genesis: proposed bounded digital evolution and abiogenesis research; phase 0, no simulation results.
+- Intended official URL: https://astrolinke.github.io/
+- Organization: https://github.com/AstroLinke
+- Website source of truth: this repository, `AstroLinke/astrolinke.github.io`.
+- Original source: `mizukaze554/AstroLinke`.
 
-## Website
+## Projects
 
-Static HTML with a Tailwind CDN dependency, external imagery, and a PWA manifest/service worker. No build required. Some styling and images require internet access; full offline support is not claimed.
+GravitySimulator is an experimental Android gravity and atmosphere simulator. Genesis is a Phase 0 artificial-life research specification, not a working simulation or scientific result.
 
-Preview with `python3 -m http.server 8000` from the repository root and visit http://localhost:8000/.
+## Preview locally
 
-## Organization website deployment
+Run `python3 -m http.server 8000` in this repository and open http://localhost:8000/.
 
-This repository is the source. The intended organization website is https://astrolinke.github.io/ (not necessarily live yet).
+The website is static HTML with Tailwind's CDN and external photography. The PWA caches its local shell; full offline styling and imagery are not guaranteed.
 
-1. Create an empty public repository named `astrolinke.github.io` under the AstroLinke organization (do not initialize with a README).
-2. Clone this source repository and add the new remote:
+## Publish
+
+If using GitHub Free for organizations, the website repository must be public. Review its files and history before changing visibility; keep research repositories private if desired. In Settings > Pages select Deploy from a branch, main, / (root), then Save. The site URL above is the target, not a claim of a successful deployment.
+
+## Updating the website
+
+For the existing local clone:
 
 ```sh
-git clone git@github.com:mizukaze554/AstroLinke.git
-cd AstroLinke
-git remote add website git@github.com:AstroLinke/astrolinke.github.io.git
+git fetch website
+git switch main
+git merge --ff-only website/main
 git push website main
 ```
 
-3. In the new repository, Settings > Pages > Build and deployment, select Deploy from a branch, main, / (root), then Save.
-4. Verify the deployed website on mobile and desktop, all project links, PWA manifest and service worker. Review any public contact information and external assets before publishing.
-5. Future edits can be pushed to both origin and website.
+Alternatively clone this organization repository directly. Do not force-push the original personal repository over organization website updates.
 
-The research repositories may remain private. The website describes their status without claiming scientific validation. Keep private source, secrets and experiment data out of the public website.
+## Verification
 
-Official GitHub Pages documentation: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
+Check the homepage, mobile menu, project sections, relative icon paths and the custom 404 page. Confirm GitHub Pages deployment and HTTPS separately.
+
+Keep credentials and private experiment data out of the public site. See https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site.
