@@ -55,3 +55,7 @@ All ten language pages and the 404 page use `/site.css` and `/site.js`, with one
 ### Cache-safe visual releases
 
 All pages load the same versioned local assets (`site-v8.css`, `site-v8.js`). The service worker uses network-first for known assets and navigation, with exact-URL offline fallback. On future visual releases, update the asset filenames and service-worker cache version together. The original space photograph is shared across all pages; it remains externally hosted.
+
+## Client-side navigation
+
+The shared `site-v9.js` progressively enhances the ten static routes. Internal page and language links fetch HTML, swap header/main/footer, update the browser history and page metadata, and preserve the shared background. Back/Forward restores saved scroll positions. Same-page anchors remain in the document; external links, modified clicks, downloads and new tabs retain normal browser behavior. Failed fetches fall back to ordinary navigation. Article cards use a single full-surface anchor; project cards use a stretched primary link without blocking their secondary links or details. Country-based homepage language selection is integrated in the router. Search engines and browsers without JavaScript still receive complete static HTML. The PWA precaches the same ten routes and versioned assets.

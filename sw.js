@@ -1,5 +1,5 @@
-const CACHE_NAME = "astrolinke-v8";
-const PRECACHE = ["/","/my/","/en/blog/","/blog/","/en/blog/why-i-started-onelife/","/blog/why-i-started-onelife/","/en/blog/simple-rules-digital-life/","/blog/simple-rules-digital-life/","/en/blog/building-a-digital-universe/","/blog/building-a-digital-universe/","/site-v8.css","/site-v8.js","/language.js","/manifest.webmanifest","/icons/icon-192.png","/icons/icon-512.png","/icons/apple-touch-icon.png","/blog/images/ocean.svg","/blog/images/timeline.svg","/blog/images/site.svg","/blog/images/copy.svg","/blog/images/mutation.svg","/blog/images/modes.svg"];
+const CACHE_NAME = "astrolinke-v9";
+const PRECACHE = ["/","/my/","/en/blog/","/blog/","/en/blog/why-i-started-onelife/","/blog/why-i-started-onelife/","/en/blog/simple-rules-digital-life/","/blog/simple-rules-digital-life/","/en/blog/building-a-digital-universe/","/blog/building-a-digital-universe/","/site-v9.css","/site-v9.js","/manifest.webmanifest","/icons/icon-192.png","/icons/icon-512.png","/icons/apple-touch-icon.png","/blog/images/ocean.svg","/blog/images/timeline.svg","/blog/images/site.svg","/blog/images/copy.svg","/blog/images/mutation.svg","/blog/images/modes.svg"];
 const KNOWN = new Set(PRECACHE.map(p=>new URL(p,self.location.origin).href));
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(PRECACHE.map(p=>new Request(p,{cache:"reload"})))).then(()=>self.skipWaiting()));
