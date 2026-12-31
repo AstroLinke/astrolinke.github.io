@@ -1,7 +1,7 @@
 {
   "name": "AstroLinke",
   "short_name": "AstroLinke",
-  "description": "AstroLinke scientific space simulation initiative.",
+  "description": "AstroLinke — independent scientific computing and artificial-life research by NerdHook (Mizui).",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
