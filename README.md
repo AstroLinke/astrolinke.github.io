@@ -9,7 +9,7 @@ An independent scientific computing and experimental research initiative by **Ne
 
 ## Projects
 
-GravitySimulator is an experimental Android gravity and atmosphere simulator. Genesis is a Phase 0 artificial-life research specification, not a working simulation or scientific result.
+GravitySimulator is an experimental Android gravity and atmosphere simulator. OneLife is an early artificial-life simulation prototype. Local seeded and random-start runs have been reported; no spontaneous life or independently validated scientific result has been established. Repository: https://github.com/AstroLinke/OneLife.
 
 ## Preview locally
 
