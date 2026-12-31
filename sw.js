@@ -1,4 +1,4 @@
-const CACHE_NAME = "astrolinke-v5";
+const CACHE_NAME = "astrolinke-v6";
 const ROOT = new URL("./", self.location.href);
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 
