@@ -1,6 +1,6 @@
-const CACHE_NAME = "astrolinke-v6";
+const CACHE_NAME = "astrolinke-v7";
 const ROOT = new URL("./", self.location.href);
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./site.css?v=7", "./site.js?v=7", "./language.js"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
