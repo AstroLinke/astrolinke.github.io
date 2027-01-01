@@ -65,7 +65,7 @@ population(){return super.population().map(v=>{let c=this.cells.get(v.id);return
 }
 
 class ReplayArchive{
-constructor(u,limit){this.actions=[];this.points=[];this.interval=Math.max(1,Math.ceil(limit/Math.max(8,Math.min(240,Math.floor(16000000/(u.n*(300+u.config.max_words*10)+2000))))));this.capture(u)}
+constructor(u,limit){this.actions=[];this.points=[];this.interval=Math.max(1,Math.ceil(limit/Math.max(1,Math.min(240,Math.floor(16000000/(u.n*(300+u.config.max_words*10)+2000))))));this.capture(u)}
 capture(u){let state={};for(let k of Object.keys(u))if(!["rng","food","occupied","cells","adj","events","config"].includes(k))state[k]=u[k];this.points.push({year:u.year,offset:this.actions.length,config:{...u.config},state,rng:u.rng.state,food:Array.from(u.food),cells:Array.from(u.cells.values(),c=>({id:c.id,pos:c.pos,dna:c.dna,energy:c.energy,age:c.age,generation:c.generation,parents:c.parents.slice(),code:c.code.slice(),pc:c.pc,reg:c.reg,target:c.target,signal:c.signal,hp:c.hp,hp_max:c.hp_max,memory:c.memory.slice(),slot:c.slot,offer:c.offer,bond_offer:c.bond_offer,bond_year:c.bond_year,bonds:c.bonds.slice()}))})}
 afterTick(u){if(u.year%this.interval===0)this.capture(u)}
 log(u,kind,value){this.actions.push({year:u.year,kind,value})}
