@@ -1,0 +1,3 @@
+model,seed,requested_ticks,final_population,births,deaths,predation_deaths,sexual_births,base_mutations,structural_mutations,bonds_formed,bonds_broken,energy_transferred,signals,highest_generation,mean_final_program_words,energy_balance_error,sample_interval,elapsed_seconds
+v4,1,1000000,0,58467,58468,50794,339,13476,1211,2207,2207,8401,6638,577,0,0,1000,155.52913454399823
+v4,5,1000000,38,12121095,12121058,11781007,11783,7947374,227551,1139969,1139969,5359503,1770745,131113,64,0,100,1504.158401184999
